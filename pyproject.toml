@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mqtt-screen-control"
+version = "0.1.0"
+description = "MQTT-based screen power control for Sway"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = ["paho-mqtt>=2.0,<3"]
+classifiers = [
+    "Environment :: Console",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3 :: Only",
+]
+
+[project.optional-dependencies]
+dev = ["black>=26.1", "build>=1.2", "pytest>=8.3", "tox>=4"]
+
+[project.scripts]
+mqtt-screen-control = "mqtt_screen_control.main:main"
+
+[project.urls]
+Repository = "https://github.com/twyleg-agent/mqtt_screen_control"
+
+[tool.setuptools.packages.find]
+include = ["mqtt_screen_control", "mqtt_screen_control.*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
