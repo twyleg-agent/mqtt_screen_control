@@ -2,8 +2,10 @@
 
 MQTT-based screen power control for Sway on Linux. Run it as your normal user
 inside a Sway/Wayland session with `swaymsg` and `swayidle` on your `PATH`.
-The application requires Python 3.11 or newer and uses Paho MQTT 2.x
-(`>=2.0,<3`). CI covers Python 3.11 through 3.14 and tests both Paho 2.0.0
+The application requires Python 3.11 or newer. It uses
+[simple_python_app](https://github.com/twyleg/simple_python_app) for CLI
+parsing and startup, and Paho MQTT 2.x (`>=2.0,<3`) for broker communication.
+CI covers Python 3.11 through 3.14 and tests both Paho 2.0.0
 and the current 2.x release.
 
 ## Install
@@ -55,6 +57,9 @@ Start it manually in a Sway terminal:
 mqtt-screen-control
 mqtt-screen-control --config /path/to/config.toml
 ```
+
+Use `-c` as a shorthand for `--config`. Logs go to stderr. Use `--quiet` for
+warnings and errors or `--verbose` for debug logging.
 
 The client uses MQTT 3.1.1 and subscribes at QoS 1 on each connection. It retries
 when the broker is unavailable and exits if the broker refuses access or does

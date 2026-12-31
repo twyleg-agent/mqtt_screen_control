@@ -8,7 +8,10 @@ version = "0.1.0"
 description = "MQTT-based screen power control for Sway"
 readme = "README.md"
 requires-python = ">=3.11"
-dependencies = ["paho-mqtt>=2.0,<3"]
+dependencies = [
+    "paho-mqtt>=2.0,<3",
+    "simple-python-app~=0.4.1",
+]
 classifiers = [
     "Environment :: Console",
     "Operating System :: POSIX :: Linux",
