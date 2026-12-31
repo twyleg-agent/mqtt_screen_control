@@ -1,0 +1,8 @@
+[mqtt]
+host = "mqtt.example.invalid"
+port = 1883
+topic = "desktop/example/screen/control"
+
+[screen]
+output = "*"
+off_delay_seconds = 10
